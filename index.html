@@ -116,24 +116,36 @@ let deferredPrompt;
 window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPrompt = e;
-    document.getElementById('installContainer').style.display = 'block';
+    const container = document.getElementById('installContainer');
+    if (container) container.style.display = 'block';
 });
 
-document.getElementById('installBtn').addEventListener('click', async () => {
-    if (!deferredPrompt) {
-        alert('Sakinisha kupitia menu ya kivinjari (3 dots → Add to Home screen)');
-        return;
-    }
-    deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
-    if (outcome === 'accepted') {
-        document.getElementById('installContainer').style.display = 'none';
-    }
+window.addEventListener('appinstalled', () => {
+    const container = document.getElementById('installContainer');
+    if (container) container.style.display = 'none';
     deferredPrompt = null;
 });
 
+document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('installBtn');
+    if (!btn) return;
+
+    btn.addEventListener('click', async () => {
+        if (!deferredPrompt) {
+            alert('Sakinisha kupitia menu:\n3 dots → Add to Home screen');
+            return;
+        }
+        deferredPrompt.prompt();
+        const choice = await deferredPrompt.userChoice;
+        if (choice.outcome === 'accepted') {
+            document.getElementById('installContainer').style.display = 'none';
+        }
+        deferredPrompt = null;
+    });
+});
+
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
 
 const SECRET = "RokSmart2026SecretKeyChangeMe"; // Badilisha hii ikiwa unataka

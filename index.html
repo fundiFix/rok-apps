@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>RokSmart License Generator</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0ea5e9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RokSmart">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 16px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+h1 { color: #38bdf8; text-align: center; font-size: 1.4rem; margin-bottom: 4px; }
+.sub { text-align: center; color: #94a3b8; font-size: 0.85rem; margin-bottom: 20px; }
+.card {
+    background: #1e293b;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+label { display: block; font-size: 0.9rem; color: #cbd5e1; margin-bottom: 6px; }
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    background: #0f172a;
+    color: #fff;
+    font-size: 1rem;
+    margin-bottom: 12px;
+}
+button {
+    width: 100%;
+    padding: 14px;
+    background: #0ea5e9;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+button:active { background: #0284c7; }
+.result {
+    margin-top: 12px;
+    padding: 12px;
+    background: #064e3b;
+    border-radius: 8px;
+    display: none;
+}
+.result.show { display: block; }
+.code-box {
+    font-family: monospace;
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+    color: #4ade80;
+    text-align: center;
+    padding: 10px;
+    background: #000;
+    border-radius: 6px;
+    margin: 8px 0;
+    word-break: break-all;
+}
+.copy-btn { background: #6366f1; margin-top: 8px; }
+.list-item {
+    background: #0f172a;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+.status-pending { color: #fbbf24; }
+.status-done { color: #4ade80; }
+.small { font-size: 0.75rem; color: #64748b; }
+footer { text-align: center; color: #475569; font-size: 0.8rem; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<h1>🔐 RokSmart License</h1>
+<p class="sub">Tengeneza code ya app ya mteja</p>
+
+<div class="card">
+    <label>App ID ya Mteja</label>
+    <input type="text" id="appId" placeholder="Weka App ID hapa">
+    <label>Maelezo (hiari)</label>
+    <textarea id="notes" rows="2" placeholder="Jina la mteja au app"></textarea>
+    <button onclick="generate()">⚡ Tengeneza Code</button>
+    <div id="result" class="result"></div>
+</div>
+
+<div class="card">
+    <h3 style="margin-bottom:10px; color:#38bdf8;">Orodha ya Codes</h3>
+    <div id="list"></div>
+</div>
+
+<footer>RokSmart Tech • roksmarttech@gmail.com</footer>
+
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
+const SECRET = "RokSmart2026SecretKeyChangeMe"; // Badilisha hii ikiwa unataka
+
+function simpleHash(str) {
+    let h = 0;
+    for (let i = 0; i < str.length; i++) {
+        h = ((h << 5) - h) + str.charCodeAt(i);
+        h |= 0;
+    }
+    return Math.abs(h).toString(36).toUpperCase();
+}
+
+function generateCode(appId) {
+    const raw = SECRET + "|" + appId + "|" + Date.now();
+    const hash = simpleHash(raw);
+    const part1 = hash.substring(0, 4);
+    const part2 = hash.substring(4, 8);
+    const part3 = hash.substring(8, 12);
+    const part4 = (simpleHash(appId + SECRET)).substring(0, 4);
+    return `${part1}-${part2}-${part3}-${part4}`;
+}
+
+function generate() {
+    const appId = document.getElementById("appId").value.trim();
+    const notes = document.getElementById("notes").value.trim();
+    if (!appId) {
+        alert("Weka App ID kwanza");
+        return;
+    }
+    const code = generateCode(appId);
+    const result = document.getElementById("result");
+    result.className = "result show";
+    result.innerHTML = `
+        <div>Code imetengenezwa:</div>
+        <div class="code-box" id="codeText">${code}</div>
+        <button class="copy-btn" onclick="copyCode()">Nakili Code</button>
+        <p class="small" style="margin-top:8px;">Tuma code hii kwa mteja</p>
+    `;
+
+    // Hifadhi kwenye historia
+    const history = JSON.parse(localStorage.getItem("rs_licenses") || "[]");
+    history.unshift({
+        appId: appId,
+        code: code,
+        notes: notes,
+        date: new Date().toLocaleString("sw-TZ"),
+        status: "pending"
+    });
+    localStorage.setItem("rs_licenses", JSON.stringify(history.slice(0, 50)));
+    document.getElementById("appId").value = "";
+    document.getElementById("notes").value = "";
+    renderList();
+}
+
+function copyCode() {
+    const code = document.getElementById("codeText").innerText;
+    navigator.clipboard.writeText(code).then(() => {
+        alert("Code imenakiliwa!");
+    }).catch(() => {
+        // fallback
+        const el = document.createElement("textarea");
+        el.value = code;
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand("copy");
+        document.body.removeChild(el);
+        alert("Code imenakiliwa!");
+    });
+}
+
+function renderList() {
+    const history = JSON.parse(localStorage.getItem("rs_licenses") || "[]");
+    const list = document.getElementById("list");
+    if (history.length === 0) {
+        list.innerHTML = '<p class="small">Hakuna codes bado</p>';
+        return;
+    }
+    list.innerHTML = history.map((item, i) => `
+        <div class="list-item">
+            <div><strong>${item.appId.substring(0, 24)}${item.appId.length > 24 ? "..." : ""}</strong></div>
+            <div style="font-family:monospace; color:#4ade80; margin:4px 0;">${item.code}</div>
+            <div class="small">${item.notes || ""} • ${item.date}</div>
+            <div style="margin-top:6px;">
+                <button style="width:auto; padding:6px 12px; font-size:0.8rem; background:#ef4444;" onclick="removeItem(${i})">Futa</button>
+            </div>
+        </div>
+    `).join("");
+}
+
+function removeItem(index) {
+    const history = JSON.parse(localStorage.getItem("rs_licenses") || "[]");
+    history.splice(index, 1);
+    localStorage.setItem("rs_licenses", JSON.stringify(history));
+    renderList();
+}
+
+renderList();
+</script>
+</body>
+</html>

@@ -89,6 +89,11 @@ footer { text-align: center; color: #475569; font-size: 0.8rem; margin-top: 20px
 <h1>🔐 RokSmart License</h1>
 <p class="sub">Tengeneza code ya app ya mteja</p>
 
+<div id="installContainer" class="card" style="display:none; text-align:center;">
+    <button id="installBtn" style="background:#22c55e;">📲 Sakinisha App kwenye Simu</button>
+    <p class="small" style="margin-top:8px;">Weka app hii kwenye home screen</p>
+</div>
+
 <div class="card">
     <label>App ID ya Mteja</label>
     <input type="text" id="appId" placeholder="Weka App ID hapa">
@@ -106,6 +111,27 @@ footer { text-align: center; color: #475569; font-size: 0.8rem; margin-top: 20px
 <footer>RokSmart Tech • roksmarttech@gmail.com</footer>
 
 <script>
+let deferredPrompt;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    document.getElementById('installContainer').style.display = 'block';
+});
+
+document.getElementById('installBtn').addEventListener('click', async () => {
+    if (!deferredPrompt) {
+        alert('Sakinisha kupitia menu ya kivinjari (3 dots → Add to Home screen)');
+        return;
+    }
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === 'accepted') {
+        document.getElementById('installContainer').style.display = 'none';
+    }
+    deferredPrompt = null;
+});
+
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }

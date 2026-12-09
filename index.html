@@ -1,249 +1,212 @@
 <!DOCTYPE html>
 <html lang="sw">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>RokSmart License Generator</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0ea5e9">
+<meta charset="utf-8">
+<title>RokShop</title>
+<meta name="claude:search" content="RokShop: app ya kisasa ya kusimamia duka (POS na stock) yenye majukumu ya mkuu na msaidizi. Mkuu anaongeza bidhaa na kutuma stock, msaidizi anakubali stock na kuingiza mauzo kwa kugusa bidhaa; ripoti ya mauzo, faida, grafu ya siku 7 na bidhaa zinazouzika zaidi. Mtumiaji hujisajili, anapata ID yake, na anafungua app kwa code inayofungamana na ID hiyo tu. Muonekano wa kisasa wenye hali ya giza.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#5b4bdb">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="RokSmart">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-    font-family: system-ui, -apple-system, sans-serif;
-    background: #0f172a;
-    color: #e2e8f0;
-    padding: 16px;
-    max-width: 500px;
-    margin: 0 auto;
-}
-h1 { color: #38bdf8; text-align: center; font-size: 1.4rem; margin-bottom: 4px; }
-.sub { text-align: center; color: #94a3b8; font-size: 0.85rem; margin-bottom: 20px; }
-.card {
-    background: #1e293b;
-    border-radius: 12px;
-    padding: 16px;
-    margin-bottom: 16px;
-}
-label { display: block; font-size: 0.9rem; color: #cbd5e1; margin-bottom: 6px; }
-input, textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #334155;
-    border-radius: 8px;
-    background: #0f172a;
-    color: #fff;
-    font-size: 1rem;
-    margin-bottom: 12px;
-}
-button {
-    width: 100%;
-    padding: 14px;
-    background: #0ea5e9;
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-}
-button:active { background: #0284c7; }
-.result {
-    margin-top: 12px;
-    padding: 12px;
-    background: #064e3b;
-    border-radius: 8px;
-    display: none;
-}
-.result.show { display: block; }
-.code-box {
-    font-family: monospace;
-    font-size: 1.3rem;
-    letter-spacing: 1px;
-    color: #4ade80;
-    text-align: center;
-    padding: 10px;
-    background: #000;
-    border-radius: 6px;
-    margin: 8px 0;
-    word-break: break-all;
-}
-.copy-btn { background: #6366f1; margin-top: 8px; }
-.list-item {
-    background: #0f172a;
-    padding: 12px;
-    border-radius: 8px;
-    margin-bottom: 8px;
-    font-size: 0.9rem;
-}
-.status-pending { color: #fbbf24; }
-.status-done { color: #4ade80; }
-.small { font-size: 0.75rem; color: #64748b; }
-footer { text-align: center; color: #475569; font-size: 0.8rem; margin-top: 20px; }
+:root{--bg:#f4f4fb;--card:#fff;--ink:#14132b;--mute:#6b6a85;--line:#e6e5f2;--br:#5b4bdb;--br2:#8a5cf6;--brink:#fff;--soft:#efedff;--warn:#d9731f;--bad:#d6402f;--ok:#12a36b;--sh:0 6px 24px rgba(60,40,160,.08);
+box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0c1a;--card:#17162b;--ink:#eeedfb;--mute:#9b9ab8;--line:#27264a;--br:#8f82ff;--br2:#b08cff;--brink:#120f33;--soft:#221f4a;--warn:#f2a05b;--bad:#ff8b7e;--ok:#4fd6a0;--sh:none}}
+:root[data-theme="dark"]{--bg:#0d0c1a;--card:#17162b;--ink:#eeedfb;--mute:#9b9ab8;--line:#27264a;--br:#8f82ff;--br2:#b08cff;--brink:#120f33;--soft:#221f4a;--warn:#f2a05b;--bad:#ff8b7e;--ok:#4fd6a0;--sh:none}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 "Inter","Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;padding-top:env(safe-area-inset-top,0px)}
+main{max-width:640px;margin:0 auto;padding:14px 16px 120px}
+h1{font-size:22px;margin:0;letter-spacing:-.02em}
+h2{font-size:16px;margin:0 0 12px}
+small,.meta{color:var(--mute);font-size:13px}
+.card{background:var(--card);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:var(--sh);border:1px solid var(--line)}
+.hero{background:linear-gradient(135deg,var(--br),var(--br2));color:#fff;border:0}
+.hero small{color:rgba(255,255,255,.8)}
+.big{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
+input,select{width:100%;padding:12px 14px;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--br);outline-offset:1px}
+.row{display:flex;gap:8px;align-items:center}.row>*{min-width:0}.row>input,.row>select{flex:1}
+button{font:inherit;cursor:pointer;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px}
+button.p{background:linear-gradient(135deg,var(--br),var(--br2));color:#fff;border:0;font-weight:700;width:100%;margin-top:14px;padding:14px}
+button.s{padding:7px 12px;font-size:14px;border-radius:12px}
+button.d{color:var(--bad)}
+.hd{display:flex;justify-content:space-between;align-items:center;margin:4px 0 16px}
+.av{width:42px;height:42px;border-radius:50%;padding:0;background:var(--soft);color:var(--br);font-weight:800;border:0}
+.seg{display:flex;background:var(--soft);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:none;padding:8px;border-radius:10px;color:var(--mute);font-size:14px}
+.seg button.on{background:var(--card);color:var(--br);font-weight:700;box-shadow:var(--sh)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.stat b{font-size:20px;display:block;letter-spacing:-.02em}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{text-align:left;padding:12px;border-radius:16px;background:var(--card);display:block;width:100%}
+.tile b{display:block;font-size:15px}.tile.out{opacity:.45}
+.tile .pr{color:var(--br);font-weight:700}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}.item>div:first-child{min-width:0}
+.hide{display:none!important}
+.low{color:var(--warn);font-weight:700}.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+.empty{color:var(--mute);margin:0}
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px}
+.bars i{display:block;width:100%;background:linear-gradient(var(--br2),var(--br));border-radius:8px 8px 4px 4px;min-height:3px}
+.bars span{font-size:11px;color:var(--mute)}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:34px;height:34px;padding:0;border-radius:50%}
+.chips{display:flex;gap:8px;margin-top:12px}.chips button{flex:1;border-radius:999px}
+.chips button.on{background:var(--soft);border-color:var(--br);color:var(--br);font-weight:700}
+.fm{font-size:14px;margin-top:10px;font-weight:600}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(420px,calc(100% - 24px));background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:0 10px 30px rgba(40,20,120,.18);display:flex;padding:6px}
+nav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mute);padding:8px 2px;border-radius:20px;position:relative}
+nav button.on{background:var(--soft);color:var(--br);font-weight:700}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav i{position:absolute;top:2px;right:22%;background:var(--warn);color:#fff;border-radius:999px;font:700 10px/1 system-ui;padding:3px 5px;font-style:normal}
+.logo{font-weight:800;letter-spacing:-.03em;font-size:30px;background:linear-gradient(135deg,var(--br),var(--br2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lnk{display:block;text-align:center;text-decoration:none;color:var(--br);font-weight:700;border:1.5px solid var(--br);border-radius:14px;padding:12px;margin-top:6px}
+.inst{max-width:640px;margin:0 auto;padding:12px 16px 0}
+.inst .box{display:flex;gap:8px;align-items:center;background:var(--card);border:1.5px solid var(--br);border-radius:18px;padding:10px 10px 10px 14px}
+.inst .tx{flex:1;font-size:14px;line-height:1.3}
+.inst .tx small{display:block;margin-top:2px}
+.inst button.go{background:linear-gradient(135deg,var(--br),var(--br2));color:#fff;border:0;font-weight:700;padding:10px 14px;border-radius:12px;white-space:nowrap}
+.inst button.x{border:0;background:none;padding:6px 8px;color:var(--mute)}
 </style>
 </head>
 <body>
-
-<h1>🔐 RokSmart License</h1>
-<p class="sub">Tengeneza code ya app ya mteja</p>
-
-<div id="installContainer" class="card" style="display:none; text-align:center;">
-    <button id="installBtn" style="background:#22c55e;">📲 Sakinisha App kwenye Simu</button>
-    <p class="small" style="margin-top:8px;">Weka app hii kwenye home screen</p>
-</div>
-
-<div class="card">
-    <label>App ID ya Mteja</label>
-    <input type="text" id="appId" placeholder="Weka App ID hapa">
-    <label>Maelezo (hiari)</label>
-    <textarea id="notes" rows="2" placeholder="Jina la mteja au app"></textarea>
-    <button onclick="generate()">⚡ Tengeneza Code</button>
-    <div id="result" class="result"></div>
-</div>
-
-<div class="card">
-    <h3 style="margin-bottom:10px; color:#38bdf8;">Orodha ya Codes</h3>
-    <div id="list"></div>
-</div>
-
-<footer>RokSmart Tech • roksmarttech@gmail.com</footer>
-
+<div class="inst" id="inst" hidden><div class="box"><div class="tx"><b>Sakinisha RokShop</b><small id="ih">Itumie kama app ya kawaida kwenye simu yako.</small></div><button class="go" id="ib">Sakinisha</button><button class="x" id="ix" aria-label="Funga">✕</button></div></div>
+<main id="app"></main>
 <script>
-let deferredPrompt;
+(function(){
+var APPID="ROKSHOP",KEY="duka-langu-v1",D={shop:"",users:[],products:[],receipts:[],sales:[]};
+try{var r=localStorage.getItem(KEY);if(r)D=JSON.parse(r)}catch(e){}
+if(!D||typeof D!=="object")D={};
+["users","products","receipts","sales"].forEach(function(k){if(!Array.isArray(D[k]))D[k]=[]});D.shop=D.shop||"";if(!Array.isArray(D.used))D.used=[];D.uid=D.uid||"";
+var AL="ABCDEFGHJKMNPQRSTUVWXYZ23456789",SECRET="rk-8f3a1c9e-2b7d-4e65-a0c4-77d19be3f2a8",PLANS={T:["Siku 7",7],M:["Siku 30",30],Q:["Siku 90",90],Y:["Mwaka 1",365],K:["Bila kikomo",0]};
+function gen(n){var b=new Uint32Array(n),s="";crypto.getRandomValues(b);for(var i=0;i<n;i++)s+=AL[b[i]%AL.length];return s}
+function hm(app,uid,pl){var e=new TextEncoder();return crypto.subtle.importKey("raw",e.encode(SECRET),{name:"HMAC",hash:"SHA-256"},false,["sign"]).then(function(k){return crypto.subtle.sign("HMAC",k,e.encode(app+"|"+uid+"|"+pl))}).then(function(sig){var a=new Uint8Array(sig),s="";for(var i=0;i<14;i++)s+=AL[a[i]%AL.length];return s})}
+function licOk(){return!!(D.lic&&(!D.lic.exp||D.lic.exp>Date.now()))}
+function cp(t){try{var x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();document.execCommand("copy");x.remove()}catch(e){}}
+if(D.users.length&&!D.uid){D.uid="RS-"+gen(8);try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+var U=null,tab="",cart=[],msg="",per=1,pay="Taslimu",last=null,edit=null,conf=null,login={role:"mkuu"},root=document.getElementById("app");
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function esc(t){var d=document.createElement("div");d.textContent=t==null?"":t;return d.innerHTML}
+function tsh(n){return"TSh "+Math.round(n).toLocaleString("en-US")}
+function dn(v){return String(v||"").replace(/\D/g,"")}
+function V(id){var e=document.getElementById(id);return e?e.value:""}
+function prod(id){return D.products.find(function(p){return p.id===id})}
+function pend(){return D.receipts.filter(function(x){return x.status==="pending"})}
+function tm(ts){return new Date(ts).toLocaleString("sw-TZ",{dateStyle:"short",timeStyle:"short"})}
+function day0(ts){var d=new Date(ts);d.setHours(0,0,0,0);return d.getTime()}
+function note(t,ok){msg='<div class="fm '+(ok?"ok":"bad")+'">'+esc(t)+"</div>"}
+function pop(){return D.products.map(function(p){return'<option value="'+p.id+'">'+esc(p.name)+" ("+p.stock+")</option>"}).join("")}
+var IC={ripoti:"M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",mauzo:"M6 6h15l-2 9H8zM6 6L5 3H2M9 20h.01M18 20h.01",stock:"M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8",bidhaa:"M20 12l-8 8-9-9V3h8zM7.5 7.5h.01"};
+var NM={ripoti:"Ripoti",mauzo:"Mauzo",stock:"Stock",bidhaa:"Bidhaa"};
+function sales(from){return D.sales.filter(function(s){return s.at>=from})}
+function from(){return per===1?day0(Date.now()):day0(Date.now())-(per-1)*864e5}
+function pf(s){return s.items.reduce(function(a,i){return a+(i.price-i.cost)*i.qty},0)}
 
-window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredPrompt = e;
-    const container = document.getElementById('installContainer');
-    if (container) container.style.display = 'block';
-});
+function vSetup(){return'<div class="hd"><div><div class="logo">RokShop</div><small>ID ya app: '+APPID+'</small></div></div><div class="card"><h2>Jisajili</h2><p class="meta" style="margin:0">Utapewa ID yako, kisha utaomba code ya kufungua app.</p><label>Jina la duka</label><input id="sShop"><label>Mkuu</label><input id="mN" placeholder="Jina"><div class="row" style="margin-top:8px"><input id="mP" type="tel" inputmode="tel" placeholder="Namba ya simu"><input id="mK" type="password" inputmode="numeric" placeholder="PIN"></div><label>Msaidizi</label><input id="aN" placeholder="Jina"><div class="row" style="margin-top:8px"><input id="aP" type="tel" inputmode="tel" placeholder="Namba ya simu"><input id="aK" type="password" inputmode="numeric" placeholder="PIN"></div><button class="p" data-a="setup">Anza</button>'+msg+"</div>"}
+function vGate(){var ex=D.lic&&D.lic.exp&&D.lic.exp<=Date.now(),sub=encodeURIComponent("Ombi la code ya RokShop"),bd=encodeURIComponent("Habari, naomba code ya kufungua RokShop.\n\nID yangu: "+D.uid+"\nDuka: "+D.shop+"\nApp: "+APPID);
+return'<div class="hd"><div><div class="logo">RokShop</div><small>'+esc(D.shop)+'</small></div></div><div class="card hero"><small>ID yako ya mtumiaji</small><div class="big" style="font-size:30px">'+D.uid+'</div><button class="s" style="margin-top:10px" data-a="copyid">Nakili ID</button></div><div class="card"><h2>'+(ex?"Muda wa leseni umeisha":"Fungua app kwa code")+'</h2><p class="meta" style="margin-top:0">Tuma ID yako kwa roksmarttech@gmail.com na ulipie, kisha utapewa code. Code inafanya kazi kwa ID yako tu na haiwezi kutumiwa na mtu mwingine.</p><p class="meta">Mipango: Siku 7, Siku 30, Siku 90, Mwaka 1, Bila kikomo.</p><a class="lnk" href="mailto:roksmarttech@gmail.com?subject='+sub+'&body='+bd+'">Tuma ID kwa email</a><label>Code ya kufungua</label><input id="cd" placeholder="XXXX-XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off"><button class="p" data-a="activate">Fungua app</button>'+msg+'</div>'}
+function vLogin(){return'<div class="hd"><div><div class="logo">RokShop</div><small>'+esc(D.shop)+" · ID: "+APPID+'</small></div></div><div class="card"><div class="seg"><button data-a="role" data-v="mkuu" class="'+(login.role==="mkuu"?"on":"")+'">Mkuu</button><button data-a="role" data-v="msaidizi" class="'+(login.role==="msaidizi"?"on":"")+'">Msaidizi</button></div><label>Namba ya simu</label><input id="lN" type="tel" inputmode="tel"><label>PIN</label><input id="lK" type="password" inputmode="numeric"><button class="p" data-a="login">Ingia</button>'+msg+"</div>"}
 
-window.addEventListener('appinstalled', () => {
-    const container = document.getElementById('installContainer');
-    if (container) container.style.display = 'none';
-    deferredPrompt = null;
-});
+function vRipoti(){var f=from(),ss=sales(f),tot=0,pr=0,by={},tp={},py={};
+ss.forEach(function(s){tot+=s.total;pr+=pf(s);by[s.by]=(by[s.by]||0)+s.total;py[s.pay||"Taslimu"]=(py[s.pay||"Taslimu"]||0)+s.total;s.items.forEach(function(i){tp[i.name]=(tp[i.name]||0)+i.qty})});
+var low=D.products.filter(function(p){return p.stock<=p.min}),days=[],mx=1;
+for(var i=6;i>=0;i--){var d0=day0(Date.now())-i*864e5,t=0;D.sales.forEach(function(s){if(s.at>=d0&&s.at<d0+864e5)t+=s.total});mx=Math.max(mx,t);days.push([d0,t])}
+var top=Object.keys(tp).sort(function(a,b){return tp[b]-tp[a]}).slice(0,5);
+return'<div class="seg" style="margin-bottom:14px">'+[[1,"Leo"],[7,"Siku 7"],[30,"Siku 30"]].map(function(x){return'<button data-a="per" data-v="'+x[0]+'" class="'+(per===x[0]?"on":"")+'">'+x[1]+"</button>"}).join("")+'</div><div class="card hero"><small>Mauzo yote</small><div class="big">'+tsh(tot)+'</div><small>Oda '+ss.length+'</small></div><div class="g2" style="margin-bottom:14px"><div class="stat"><small>Faida</small><b>'+tsh(pr)+'</b></div><div class="stat"><small>Stock inayoisha</small><b class="'+(low.length?"low":"")+'">'+low.length+'</b></div></div><div class="card"><h2>Siku 7 zilizopita</h2><div class="bars">'+days.map(function(d){return"<div><i style=\"height:"+Math.round(d[1]/mx*80)+'%" title="'+tsh(d[1])+'"></i><span>'+new Date(d[0]).toLocaleDateString("sw-TZ",{weekday:"short"})+"</span></div>"}).join("")+'</div></div><div class="card"><h2>Zinazouzika zaidi</h2>'+(top.length?top.map(function(n){return'<div class="item"><span>'+esc(n)+"</span><b>"+tp[n]+"</b></div>"}).join(""):'<p class="empty">Bado hakuna mauzo.</p>')+'</div><div class="card"><h2>Kwa msaidizi na malipo</h2>'+(ss.length?Object.keys(by).map(function(k){return'<div class="item"><span>'+esc(k)+"</span><b>"+tsh(by[k])+"</b></div>"}).join("")+Object.keys(py).map(function(k){return'<div class="item"><span class="meta">'+esc(k)+"</span><span>"+tsh(py[k])+"</span></div>"}).join(""):'<p class="empty">Hakuna data.</p>')+'</div><div class="card"><h2>Stock ya chini</h2>'+(low.length?low.map(function(p){return'<div class="item"><span>'+esc(p.name)+'</span><span class="low">'+p.stock+" imebaki</span></div>"}).join(""):'<p class="empty">Kila kitu kiko sawa.</p>')+'</div><div class="card"><h2>Mauzo ya karibuni</h2>'+sl(D.sales.slice(-8).reverse())+"</div>"}
+function sl(a){return a.length?a.map(function(s){return'<div class="item"><div><div>'+s.items.map(function(i){return esc(i.name)+" ×"+i.qty}).join(", ")+'</div><div class="meta">'+tm(s.at)+" · "+esc(s.by)+" · "+esc(s.pay||"Taslimu")+"</div></div><b>"+tsh(s.total)+"</b></div>"}).join(""):'<p class="empty">Bado hakuna mauzo.</p>'}
 
-document.addEventListener('DOMContentLoaded', () => {
-    const btn = document.getElementById('installBtn');
-    if (!btn) return;
+function vMauzo(){if(!D.products.length)return'<div class="card"><p class="empty">Hakuna bidhaa bado. Mkuu aziongeze kwenye Bidhaa.</p></div>';
+var tot=0,rows=cart.map(function(c,i){var p=prod(c.pid);tot+=p.price*c.qty;return'<div class="item"><div><b>'+esc(p.name)+'</b><div class="meta">'+tsh(p.price)+'</div></div><div class="qty"><button data-a="dec" data-v="'+i+'" aria-label="Punguza">−</button><b>'+c.qty+'</b><button data-a="inc" data-v="'+i+'" aria-label="Ongeza">+</button></div></div>'}).join("");
+var rc=last?'<div class="card" style="border-color:var(--ok)"><h2 class="ok">Mauzo yamekamilika · '+tsh(last.total)+'</h2><button class="s" data-a="copyr">Nakili risiti</button> <button class="s" data-a="closer">Funga</button></div>':"";
+var mine=D.sales.filter(function(s){return s.at>=day0(Date.now())&&(U.role==="mkuu"||s.by===U.name)}).reverse();
+return rc+'<input id="srch" placeholder="Tafuta bidhaa..." style="margin-bottom:12px"><div class="tiles" id="tl">'+D.products.map(function(p){return'<button class="tile'+(p.stock<1?" out":"")+'" data-n="'+esc(p.name.toLowerCase())+'" data-a="tap" data-v="'+p.id+'"><b>'+esc(p.name)+'</b><span class="pr">'+tsh(p.price)+'</span><div class="meta">Stock '+p.stock+"</div></button>"}).join("")+'</div><div class="card" style="margin-top:14px"><h2>Orodha ya mauzo</h2>'+(cart.length?rows+'<div class="chips">'+["Taslimu","Simu","Mkopo"].map(function(m){return'<button data-a="pay" data-v="'+m+'" class="'+(pay===m?"on":"")+'">'+m+"</button>"}).join("")+'</div><div class="item" style="margin-top:8px"><b>Jumla</b><span class="big" style="font-size:24px">'+tsh(tot)+'</span></div><button class="p" data-a="sell">Kamilisha mauzo</button>':'<p class="empty">Gusa bidhaa ili kuiongeza.</p>')+msg+'</div><div class="card"><h2>Mauzo ya leo</h2>'+sl(mine)+"</div>"}
 
-    btn.addEventListener('click', async () => {
-        if (!deferredPrompt) {
-            alert('Sakinisha kupitia menu:\n3 dots → Add to Home screen');
-            return;
-        }
-        deferredPrompt.prompt();
-        const choice = await deferredPrompt.userChoice;
-        if (choice.outcome === 'accepted') {
-            document.getElementById('installContainer').style.display = 'none';
-        }
-        deferredPrompt = null;
-    });
-});
+function vStock(){var o="",pe=pend();
+if(U.role==="mkuu")o+=D.products.length?'<div class="card"><h2>Tuma stock mpya</h2><label>Bidhaa</label><select id="rP">'+pop()+'</select><label>Idadi</label><input id="rQ" type="number" min="1" inputmode="numeric"><button class="p" data-a="sendr">Tuma kwa msaidizi</button>'+msg+'<p class="meta">Stock itaongezeka msaidizi akikubali.</p></div>':'<div class="card"><p class="empty">Ongeza bidhaa kwanza.</p></div>';
+else o+='<div class="card"><h2>Inasubiri kukubaliwa</h2>'+(pe.length?pe.map(function(x){var p=prod(x.pid);return'<div class="item" style="flex-wrap:wrap"><div><b>'+esc(p?p.name:"?")+'</b><div class="meta">Mkuu: '+x.qty+" · "+tm(x.at)+'</div></div><div class="row"><input id="g'+x.id+'" type="number" min="0" value="'+x.qty+'" style="width:76px;flex:0 0 76px" aria-label="Idadi uliyopokea"><button class="s" data-a="acc" data-v="'+x.id+'">Kubali</button><button class="s d" data-a="rej" data-v="'+x.id+'">Kataa</button></div></div>'}).join("")+'<p class="meta">Hesabu bidhaa halisi. Idadi ikiwa tofauti, badilisha kisha ukubali.</p>':'<p class="empty">Hakuna stock inayosubiri.</p>')+msg+"</div>";
+var h=D.receipts.filter(function(x){return U.role==="mkuu"||x.status!=="pending"}).slice().reverse().slice(0,15);
+return o+'<div class="card"><h2>Historia</h2>'+(h.length?h.map(function(x){var p=prod(x.pid),st=x.status==="pending"?'<span class="low">Inasubiri</span>':x.status==="rejected"?'<span class="bad">Imekataliwa</span>':x.got===x.qty?'<span class="ok">+'+x.got+"</span>":'<span class="bad">'+x.qty+" → "+x.got+"</span>";return'<div class="item"><div><b>'+esc(p?p.name:"?")+'</b><div class="meta">'+tm(x.at)+"</div></div>"+st+"</div>"}).join(""):'<p class="empty">Bado hakuna.</p>')+"</div>"}
 
-if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
-}
+function vBidhaa(){var m=U.role==="mkuu",e=edit&&prod(edit);
+return(m?'<div class="card"><h2>'+(e?"Hariri bidhaa":"Ongeza bidhaa")+'</h2><input id="bN" placeholder="Jina la bidhaa" value="'+esc(e?e.name:"")+'"><div class="row" style="margin-top:8px"><input id="bP" type="number" min="0" placeholder="Bei ya kuuza" value="'+(e?e.price:"")+'"><input id="bC" type="number" min="0" placeholder="Bei ya kununua" value="'+(e?e.cost:"")+'"></div><label>Tahadhari stock ikifika</label><input id="bM" type="number" min="0" value="'+(e?e.min:5)+'"><button class="p" data-a="savep">'+(e?"Hifadhi mabadiliko":"Hifadhi bidhaa")+"</button>"+(e?'<button class="s" style="margin-top:8px" data-a="cancel">Acha</button>':"")+msg+"</div>":"")+'<input id="psr" placeholder="Tafuta bidhaa..." style="margin-bottom:12px"><div class="card" id="pl"><h2>Bidhaa ('+D.products.length+")</h2>"+(D.products.length?D.products.map(function(p){return'<div class="item" data-n="'+esc(p.name.toLowerCase())+'"><div><b>'+esc(p.name)+'</b><div class="meta">'+tsh(p.price)+" · Stock <span class=\""+(p.stock<=p.min?"low":"")+'">'+p.stock+"</span></div></div>"+(m?'<div class="row"><button class="s" data-a="editp" data-v="'+p.id+'">Hariri</button><button class="s d" data-a="delp" data-v="'+p.id+'">'+(conf===p.id?"Thibitisha":"Futa")+"</button></div>":"")+"</div>"}).join(""):'<p class="empty">Bado hakuna bidhaa.</p>')+"</div>"}
 
-const SECRET = "RokSmart2026SecretKeyChangeMe"; // Badilisha hii ikiwa unataka
+function render(){
+if(!D.users.length){root.innerHTML=vSetup();return}
+if(!licOk()){root.innerHTML=vGate();msg="";return}
+if(!U){root.innerHTML=vLogin();return}
+var tb=U.role==="mkuu"?["ripoti","mauzo","stock","bidhaa"]:["mauzo","stock","bidhaa"];
+var body={ripoti:vRipoti,mauzo:vMauzo,stock:vStock,bidhaa:vBidhaa}[tab]();
+root.innerHTML='<div class="hd"><div><small>'+esc(D.shop)+' · '+D.uid+(D.lic&&D.lic.exp?' · hadi '+new Date(D.lic.exp).toLocaleDateString("sw-TZ"):'')+'</small><h1>Habari, '+esc(U.name)+'</h1></div><button class="av" data-a="out" aria-label="Toka">'+esc(U.name.charAt(0).toUpperCase())+"</button></div>"+body+"<nav>"+tb.map(function(t){return'<button data-a="tab" data-v="'+t+'" class="'+(tab===t?"on":"")+'"><svg viewBox="0 0 24 24"><path d="'+IC[t]+'"/></svg>'+NM[t]+(t==="stock"&&pend().length?"<i>"+pend().length+"</i>":"")+"</button>"}).join("")+"</nav>";msg=""}
 
-function simpleHash(str) {
-    let h = 0;
-    for (let i = 0; i < str.length; i++) {
-        h = ((h << 5) - h) + str.charCodeAt(i);
-        h |= 0;
-    }
-    return Math.abs(h).toString(36).toUpperCase();
-}
-
-function generateCode(appId) {
-    const raw = SECRET + "|" + appId + "|" + Date.now();
-    const hash = simpleHash(raw);
-    const part1 = hash.substring(0, 4);
-    const part2 = hash.substring(4, 8);
-    const part3 = hash.substring(8, 12);
-    const part4 = (simpleHash(appId + SECRET)).substring(0, 4);
-    return `${part1}-${part2}-${part3}-${part4}`;
-}
-
-function generate() {
-    const appId = document.getElementById("appId").value.trim();
-    const notes = document.getElementById("notes").value.trim();
-    if (!appId) {
-        alert("Weka App ID kwanza");
-        return;
-    }
-    const code = generateCode(appId);
-    const result = document.getElementById("result");
-    result.className = "result show";
-    result.innerHTML = `
-        <div>Code imetengenezwa:</div>
-        <div class="code-box" id="codeText">${code}</div>
-        <button class="copy-btn" onclick="copyCode()">Nakili Code</button>
-        <p class="small" style="margin-top:8px;">Tuma code hii kwa mteja</p>
-    `;
-
-    // Hifadhi kwenye historia
-    const history = JSON.parse(localStorage.getItem("rs_licenses") || "[]");
-    history.unshift({
-        appId: appId,
-        code: code,
-        notes: notes,
-        date: new Date().toLocaleString("sw-TZ"),
-        status: "pending"
-    });
-    localStorage.setItem("rs_licenses", JSON.stringify(history.slice(0, 50)));
-    document.getElementById("appId").value = "";
-    document.getElementById("notes").value = "";
-    renderList();
-}
-
-function copyCode() {
-    const code = document.getElementById("codeText").innerText;
-    navigator.clipboard.writeText(code).then(() => {
-        alert("Code imenakiliwa!");
-    }).catch(() => {
-        // fallback
-        const el = document.createElement("textarea");
-        el.value = code;
-        document.body.appendChild(el);
-        el.select();
-        document.execCommand("copy");
-        document.body.removeChild(el);
-        alert("Code imenakiliwa!");
-    });
-}
-
-function renderList() {
-    const history = JSON.parse(localStorage.getItem("rs_licenses") || "[]");
-    const list = document.getElementById("list");
-    if (history.length === 0) {
-        list.innerHTML = '<p class="small">Hakuna codes bado</p>';
-        return;
-    }
-    list.innerHTML = history.map((item, i) => `
-        <div class="list-item">
-            <div><strong>${item.appId.substring(0, 24)}${item.appId.length > 24 ? "..." : ""}</strong></div>
-            <div style="font-family:monospace; color:#4ade80; margin:4px 0;">${item.code}</div>
-            <div class="small">${item.notes || ""} • ${item.date}</div>
-            <div style="margin-top:6px;">
-                <button style="width:auto; padding:6px 12px; font-size:0.8rem; background:#ef4444;" onclick="removeItem(${i})">Futa</button>
-            </div>
-        </div>
-    `).join("");
-}
-
-function removeItem(index) {
-    const history = JSON.parse(localStorage.getItem("rs_licenses") || "[]");
-    history.splice(index, 1);
-    localStorage.setItem("rs_licenses", JSON.stringify(history));
-    renderList();
-}
-
-renderList();
+function receipt(s){return D.shop+"\n"+tm(s.at)+"\n"+s.items.map(function(i){return i.name+" x"+i.qty+" = "+tsh(i.price*i.qty)}).join("\n")+"\nJUMLA: "+tsh(s.total)+" ("+s.pay+")\nAsante!"}
+var A={
+copyid:function(){cp(D.uid)},
+activate:function(){var raw=V("cd").toUpperCase().replace(/[^A-Z0-9]/g,""),pl=raw.charAt(0),P=PLANS[pl];
+if(!P||raw.length!==16){note("Code si sahihi. Angalia tena.");return render()}
+if(D.used.indexOf(raw)>-1){note("Code hii imeshatumika.");return render()}
+hm(APPID,D.uid,raw.slice(0,2)).then(function(h){if(raw.slice(2)!==h){note("Code hii si ya ID yako.");return render()}
+D.lic={code:raw,plan:pl,at:Date.now(),exp:P[1]?Date.now()+P[1]*864e5:0};D.used.push(raw);save();msg="";render()},function(){note("Kivinjari hakiwezi kuthibitisha code.");render()})},
+setup:function(){var u=[["mkuu","m"],["msaidizi","a"]].map(function(x){return{role:x[0],name:V(x[1]+"N").trim(),num:dn(V(x[1]+"P")),pin:V(x[1]+"K").trim()}}),sh=V("sShop").trim();
+if(!sh||u.some(function(x){return!x.name||x.num.length<7||x.pin.length<4})||u[0].num===u[1].num)return note("Jaza kila sehemu. Namba ziwe tofauti, PIN tarakimu 4 au zaidi."),render();
+D.shop=sh;D.users=u;D.uid="RS-"+gen(8);save();msg="";render()},
+role:function(v){login.role=v;msg="";render()},
+login:function(){var n=dn(V("lN")),k=V("lK").trim(),u=D.users.find(function(x){return x.role===login.role&&x.num===n&&x.pin===k});
+if(!u)return note("Namba au PIN si sahihi."),render();U=u;tab=u.role==="mkuu"?"ripoti":"mauzo";msg="";render()},
+out:function(){U=null;cart=[];last=null;render()},
+tab:function(v){tab=v;msg="";render()},
+per:function(v){per=+v;render()},
+tap:function(v){var p=prod(v);if(!p||p.stock<1)return;var c=cart.find(function(x){return x.pid===v});
+if(c){if(c.qty>=p.stock)return note("Stock ya "+p.name+" ni "+p.stock+" tu."),render();c.qty++}else cart.push({pid:v,qty:1});last=null;msg="";render()},
+inc:function(v){var c=cart[+v],p=c&&prod(c.pid);if(!p)return;if(c.qty>=p.stock)return note("Stock ya "+p.name+" ni "+p.stock+" tu."),render();c.qty++;render()},
+dec:function(v){var c=cart[+v];if(!c)return;c.qty--;if(c.qty<1)cart.splice(+v,1);render()},
+pay:function(v){pay=v;render()},
+sell:function(){if(!cart.length)return;var it=[],tot=0,ok=true;
+cart.forEach(function(c){var p=prod(c.pid);if(!p||c.qty>p.stock)ok=false;else{it.push({pid:p.id,name:p.name,qty:c.qty,price:p.price,cost:p.cost});tot+=p.price*c.qty}});
+if(!ok)return note("Stock imebadilika. Kagua orodha."),render();
+it.forEach(function(i){prod(i.pid).stock-=i.qty});
+last={id:uid(),at:Date.now(),by:U.name,items:it,total:tot,pay:pay};D.sales.push(last);cart=[];save();render()},
+copyr:function(){try{var t=document.createElement("textarea");t.value=receipt(last);document.body.appendChild(t);t.select();document.execCommand("copy");t.remove()}catch(e){}},
+closer:function(){last=null;render()},
+savep:function(){var n=V("bN").trim(),pr=+V("bP"),c=+V("bC"),m=+V("bM");
+if(!n||!(pr>0))return note("Weka jina na bei ya kuuza."),render();
+var e=edit&&prod(edit);if(e){e.name=n;e.price=pr;e.cost=c||0;e.min=m||0;edit=null}else D.products.push({id:uid(),name:n,price:pr,cost:c||0,min:m||0,stock:0});
+save();note("Imehifadhiwa.",1);render()},
+editp:function(v){edit=v;conf=null;render();window.scrollTo(0,0)},
+cancel:function(){edit=null;render()},
+delp:function(v){if(conf!==v){conf=v;return render()}
+D.products=D.products.filter(function(p){return p.id!==v});D.receipts=D.receipts.filter(function(x){return x.pid!==v});cart=cart.filter(function(c){return c.pid!==v});conf=null;save();render()},
+sendr:function(){var q=Math.floor(+V("rQ"));if(!(q>0))return note("Weka idadi sahihi."),render();
+D.receipts.push({id:uid(),pid:V("rP"),qty:q,at:Date.now(),by:U.name,status:"pending"});save();note("Imetumwa. Inasubiri msaidizi.",1);render()},
+acc:function(v){var x=D.receipts.find(function(r){return r.id===v}),g=Math.floor(+V("g"+v)),p=x&&prod(x.pid);
+if(!x||x.status!=="pending")return;if(!(g>=0)||!p)return note("Weka idadi sahihi."),render();
+x.status="done";x.got=g;x.doneBy=U.name;x.doneAt=Date.now();p.stock+=g;save();note(g===x.qty?"Stock imeongezwa.":"Stock imeongezwa. Mkuu ataona tofauti.",1);render()},
+rej:function(v){var x=D.receipts.find(function(r){return r.id===v});if(!x||x.status!=="pending")return;x.status="rejected";x.doneBy=U.name;save();render()}
+};
+document.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b||b.tagName==="INPUT")return;var f=A[b.dataset.a];if(f)f(b.dataset.v,b)});
+document.addEventListener("input",function(e){var id=e.target.id;if(id!=="srch"&&id!=="psr")return;var q=e.target.value.trim().toLowerCase();
+document.querySelectorAll(id==="srch"?"#tl [data-n]":"#pl [data-n]").forEach(function(n){n.classList.toggle("hide",n.dataset.n.indexOf(q)<0)})});
+render();
+})();
 </script>
+<script>(function(){
+var dp=null,el=document.getElementById("inst"),hp=document.getElementById("ih");
+function inApp(){return window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}
+if(!inApp())el.hidden=false;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;if(!inApp())el.hidden=false});
+window.addEventListener("appinstalled",function(){el.hidden=true;dp=null});
+document.getElementById("ix").onclick=function(){el.hidden=true};
+document.getElementById("ib").onclick=function(){
+if(dp){dp.prompt();dp.userChoice.then(function(){dp=null}).catch(function(){})}
+else if(/iphone|ipad|ipod/i.test(navigator.userAgent)){hp.textContent="Bonyeza kitufe cha Share chini ya Safari, kisha Add to Home Screen."}
+else{hp.textContent="Bonyeza menyu ya nukta tatu ya Chrome, kisha Install app au Add to Home screen."}};
+})()</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
 </body>
 </html>
